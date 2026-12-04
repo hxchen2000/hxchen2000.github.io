@@ -40,11 +40,23 @@ var LAND_110M={"type":"Topology","objects":{"land":{"type":"GeometryCollection",
     canvas.width = w * dpr; canvas.height = h * dpr;
     canvas.style.width = w + "px"; canvas.style.height = h + "px";
     var mobile = w <= 860;
-    R = mobile ? Math.min(w * 0.55, 260) : Math.min(h * 0.6, w * 0.34);
-    cx = mobile ? w * 0.72 : w - R * 0.68;
-    cy = mobile ? h * 0.30 : h * 0.55;
-    canvas.style.opacity = mobile ? "0.45" : "1";
+    var main = document.querySelector("main");
+    var textRight = main ? main.getBoundingClientRect().right - parseFloat(getComputedStyle(main).paddingRight) : w * 0.7;
+    if (mobile) {
+      R = Math.min(w * 0.55, 260); cx = w * 0.85; cy = h * 0.22;
+      canvas.style.opacity = "0.35";
+      setMask("none");
+    } else {
+      // 地球放在文字欄右側，與文字重疊的部分漸淡
+      R = Math.min(h * 0.58, Math.max(w - textRight, 0) * 0.9 + 260);
+      cx = Math.max(textRight + R * 0.45, w - R * 0.75);
+      cy = h * 0.55;
+      canvas.style.opacity = "1";
+      var fadeStart = Math.max(textRight - 260, 0), fadeEnd = textRight + 40;
+      setMask("linear-gradient(to right, rgba(0,0,0,.18) " + fadeStart + "px, #000 " + fadeEnd + "px)");
+    }
   }
+  function setMask(m) { canvas.style.webkitMaskImage = m; canvas.style.maskImage = m; }
   // 地球固定座標 (經度λ, cosφ, sinφ) → 視角座標 [x, y, z]，z>0 在正面
   var cL0, sL0;
   function view(lam, cp, sp, r) {
@@ -57,33 +69,33 @@ var LAND_110M={"type":"Topology","objects":{"land":{"type":"GeometryCollection",
     return [Math.atan2(y, x), Math.sqrt(x * x + y * y), z];
   }
   function draw(now) {
-    var k = dark.matches ? 1.6 : 1;
+    var k = dark.matches ? 1.25 : 1;
     cL0 = Math.cos(lat0); sL0 = Math.sin(lat0);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
 
     // 大氣光暈
     var halo = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.22);
-    halo.addColorStop(0, col(0.10 * k)); halo.addColorStop(1, col(0));
+    halo.addColorStop(0, col(0.05 * k)); halo.addColorStop(1, col(0));
     ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, R * 1.22, 0, 2 * Math.PI); ctx.fill();
     // 球體
     var body = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
-    body.addColorStop(0, col(0.015)); body.addColorStop(1, col(0.07 * k));
+    body.addColorStop(0, col(0.008)); body.addColorStop(1, col(0.035 * k));
     ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.fill();
-    ctx.strokeStyle = col(0.18 * k); ctx.lineWidth = 1; ctx.stroke();
+    ctx.strokeStyle = col(0.10 * k); ctx.lineWidth = 1; ctx.stroke();
 
     // d3 投影與視角一致：中心 (lon0, lat0)
     proj.scale(R).translate([cx, cy]).rotate([-lon0, -lat0 / D]);
     gpath.context(ctx);
     // 經緯線（每 30°）
     ctx.beginPath(); gpath(d3.geoGraticule().step([30, 30])());
-    ctx.strokeStyle = col(0.07 * k); ctx.lineWidth = 0.6; ctx.stroke();
+    ctx.strokeStyle = col(0.04 * k); ctx.lineWidth = 0.6; ctx.stroke();
     // 陸地（實心填色＋海岸線）
     ctx.beginPath(); gpath(land);
     var lg = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R);
-    lg.addColorStop(0, col(0.30 * k)); lg.addColorStop(1, col(0.16 * k));
+    lg.addColorStop(0, col(0.13 * k)); lg.addColorStop(1, col(0.07 * k));
     ctx.fillStyle = lg; ctx.fill();
-    ctx.strokeStyle = col(0.45 * k); ctx.lineWidth = 0.8; ctx.stroke();
+    ctx.strokeStyle = col(0.22 * k); ctx.lineWidth = 0.7; ctx.stroke();
 
     // 研究地點
     var pulse = (now / 2200) % 1;
@@ -94,8 +106,8 @@ var LAND_110M={"type":"Topology","objects":{"land":{"type":"GeometryCollection",
       var x = cx + v[0], y = cy - v[1];
       ctx.beginPath(); ctx.arc(x, y, 4 + pulse * 16, 0, 2 * Math.PI);
       ctx.strokeStyle = col(0.5 * (1 - pulse) * k); ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 2 * Math.PI); ctx.fillStyle = col(0.85); ctx.fill();
-      ctx.fillStyle = col(0.65 * k); ctx.fillText(st.name, x + 9, y + 4);
+      ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 2 * Math.PI); ctx.fillStyle = col(0.7); ctx.fill();
+      ctx.fillStyle = col(0.5 * k); ctx.fillText(st.name, x + 9, y + 4);
     });
 
     // 衛星：軌跡、側視雷達波束、本體
@@ -104,7 +116,7 @@ var LAND_110M={"type":"Topology","objects":{"land":{"type":"GeometryCollection",
     for (var j = 1; j < trail.length; j++) {
       var a = trail[j - 1], b = trail[j];
       if (!vis(a) || !vis(b)) continue;
-      ctx.strokeStyle = col(0.35 * (j / trail.length) * k); ctx.lineWidth = 1.2;
+      ctx.strokeStyle = col(0.25 * (j / trail.length) * k); ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(cx + a[0], cy - a[1]); ctx.lineTo(cx + b[0], cy - b[1]); ctx.stroke();
     }
     if (vis(sv)) {
