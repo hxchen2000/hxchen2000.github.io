@@ -254,6 +254,24 @@
     .en-bio[open] summary::before { transform: rotate(90deg); }
     .en-bio p { font-size: .9rem; color: var(--muted); margin-top: .6rem; }
 
+
+    /* ===== 衛星寶寶 ===== */
+    .sat-buddy { position: fixed; right: 28px; bottom: 22px; width: 104px; z-index: 50; cursor: pointer; animation: buddy-float 4.5s ease-in-out infinite; filter: drop-shadow(0 6px 10px rgba(0,0,0,.12)); }
+    .sat-buddy svg { display: block; width: 100%; height: auto; overflow: visible; }
+    @keyframes buddy-float { 0%, 100% { transform: translate(0, 0) rotate(-4deg); } 50% { transform: translate(-6px, -12px) rotate(4deg); } }
+    .sat-buddy .eye { transform-box: fill-box; transform-origin: center; animation: buddy-blink 5s infinite; }
+    @keyframes buddy-blink { 0%, 93%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+    .sat-buddy .sat-light { animation: buddy-light 1.8s ease-in-out infinite; }
+    @keyframes buddy-light { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+    .sat-buddy .panel-r { transform-box: fill-box; transform-origin: 0% 50%; transition: transform .3s ease; }
+    .sat-buddy:hover .panel-r { animation: buddy-wave .45s ease-in-out infinite alternate; }
+    @keyframes buddy-wave { from { transform: rotate(-12deg); } to { transform: rotate(18deg); } }
+    .sat-buddy:hover .eye-r { animation: none; transform: scaleY(.12); }
+    .sat-buddy:hover .eye-r-shine { opacity: 0; }
+    .sat-bubble { position: absolute; right: 70%; bottom: 92%; white-space: nowrap; font-size: .8rem; font-weight: 500; color: #15292b; background: #fff; border: 1.5px solid #0f6e6e; border-radius: 12px 12px 2px 12px; padding: .15rem .6rem; opacity: 0; transform: translateY(6px) scale(.9); transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
+    .sat-buddy:hover .sat-bubble { opacity: 1; transform: none; }
+    @media (max-width: 860px) { .sat-buddy { width: 70px; right: 12px; bottom: 12px; } }
+
     footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.5rem; }
 
     /* ===== 螢幕較矮（或瀏覽器放大）時，左側欄縮小間距 ===== */
@@ -414,7 +432,7 @@
           <div class="meta">2026 · 國立臺灣大學</div>
           <h3>ALOS-4 與 NISAR InSAR 處理：2026 熊本地震</h3>
           <p>使用 ISCE2 與 ISCE3 測試多個 SAR 衛星資料的 InSAR 處理流程，並以 2026 年熊本地震的同震變形作為案例。圖為 NISAR（升、降軌）、ALOS-4 及 ALOS-2 與 ALOS-4 組合的校正後干涉圖，四組資料皆可見沿斷層分布的同震變形條紋。</p>
-          <div class="chips"><span>Multi-sensor InSAR</span><span>NISAR</span><span>ALOS-2</span><span>ALOS-4</span><span>ISCE2 / ISCE3</span><span>Kumamoto</span></div>
+          <div class="chips"><span>NISAR</span><span>ALOS-2</span><span>ALOS-4</span><span>ISCE2 / ISCE3</span></div>
           <div class="venues"><b>發表於</b> JAXA PI Meeting 2026</div>
         </div>
       </article>
@@ -559,6 +577,38 @@
   });
 
 </script>
-<script src="globe.js" defer></script>
+
+<!-- ===== 衛星寶寶（原創吉祥物） ===== -->
+<div class="sat-buddy" aria-hidden="true">
+  <span class="sat-bubble">嗨！Hi!</span>
+  <svg viewBox="0 0 140 110">
+    <!-- 左太陽能板 -->
+    <g class="panel panel-l">
+      <rect x="40" y="57" width="12" height="4" fill="#9aa9a8"/>
+      <rect x="6" y="45" width="36" height="28" rx="4" fill="#2f5f7a" stroke="#1d3f52" stroke-width="2"/>
+      <path d="M18 46v26M30 46v26M7 59h34" stroke="#7fb3cc" stroke-width="1.5"/>
+    </g>
+    <!-- 右太陽能板（會揮手） -->
+    <g class="panel panel-r">
+      <rect x="88" y="57" width="12" height="4" fill="#9aa9a8"/>
+      <rect x="98" y="45" width="36" height="28" rx="4" fill="#2f5f7a" stroke="#1d3f52" stroke-width="2"/>
+      <path d="M110 46v26M122 46v26M99 59h34" stroke="#7fb3cc" stroke-width="1.5"/>
+    </g>
+    <!-- 天線 -->
+    <path d="M70 34 L70 18" stroke="#1d3f52" stroke-width="3" stroke-linecap="round"/>
+    <circle class="sat-light" cx="70" cy="14" r="5.5" fill="#f2b84b" stroke="#c98e1f" stroke-width="1.5"/>
+    <!-- 身體 -->
+    <circle cx="70" cy="59" r="27" fill="#eef8f6" stroke="#0f6e6e" stroke-width="3.5"/>
+    <path d="M47 70 Q70 84 93 70" fill="none" stroke="#bfe3dc" stroke-width="3" stroke-linecap="round"/>
+    <!-- 眼睛 -->
+    <ellipse class="eye eye-l" cx="60" cy="55" rx="4" ry="5.5" fill="#15292b"/>
+    <ellipse class="eye eye-r" cx="80" cy="55" rx="4" ry="5.5" fill="#15292b"/>
+    <circle cx="61.5" cy="53" r="1.4" fill="#fff"/><circle cx="81.5" cy="53" r="1.4" fill="#fff" class="eye-r-shine"/>
+    <!-- 腮紅與嘴巴 -->
+    <circle cx="53" cy="64" r="4" fill="#f4a6a6" opacity=".75"/><circle cx="87" cy="64" r="4" fill="#f4a6a6" opacity=".75"/>
+    <path d="M64 64 Q70 70 76 64" fill="none" stroke="#15292b" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>
+</div>
+<script src="globe.js?v=20261205b" defer></script>
 </body>
 </html>
