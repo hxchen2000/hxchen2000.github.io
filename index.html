@@ -52,6 +52,19 @@
       border-right: 1px solid var(--line);
       display: flex; flex-direction: column;
     }
+    /* 左側欄：深色 */
+    aside {
+      --text: #eef3f2; --muted: #a9bdbb; --accent: #7fd3c7; --line: rgba(255,255,255,.14);
+      --bg: #15292b; --card: #1d3638; --accent-soft: #23423f;
+      background: var(--bg); color: var(--text); border-right: 0;
+      scrollbar-color: rgba(255,255,255,.2) transparent;
+    }
+    @media (prefers-color-scheme: dark) { aside { --bg: #0f1c1e; --card: #172a2c; } }
+    /* 寬螢幕時，深色延伸到畫面最左邊 */
+    @media (min-width: 861px) {
+      body { --side-bg: #15292b; background-image: linear-gradient(to right, var(--side-bg) calc(max(0px, (100% - 1180px) / 2) + var(--side-w)), transparent 0); }
+    }
+    @media (min-width: 861px) and (prefers-color-scheme: dark) { body { --side-bg: #0f1c1e; } }
     .avatar {
       width: 190px; height: 190px; border-radius: 50%; object-fit: cover; object-position: 50% 30%;
       border: 4px solid var(--card); box-shadow: 0 0 0 1px var(--line), 0 6px 18px rgba(0,0,0,.08);
@@ -220,8 +233,7 @@
 
     /* ===== 大頭貼外框：衛星軌道 ===== */
     .avatar-wrap { position: relative; width: max-content; margin: 14px 0 0 14px; }
-    .avatar-wrap .orbit { position: absolute; inset: -14px; border-radius: 50%; border: 1.5px dashed rgba(15,110,110,.45); animation: orbit 24s linear infinite; pointer-events: none; }
-    @media (prefers-color-scheme: dark) { .avatar-wrap .orbit { border-color: rgba(95,196,184,.5); } }
+    .avatar-wrap .orbit { position: absolute; inset: -14px; border-radius: 50%; border: 1.5px dashed rgba(127,211,199,.5); animation: orbit 24s linear infinite; pointer-events: none; }
     .avatar-wrap .sat { position: absolute; top: -13px; left: 50%; width: 26px; height: 26px; margin-left: -13px; color: var(--accent); background: var(--bg); border-radius: 50%; }
     .avatar-wrap .sat svg { width: 100%; height: 100%; fill: currentColor; }
     @keyframes orbit { to { transform: rotate(360deg); } }
@@ -294,22 +306,22 @@
     <section id="about">
       <h2>About <small>個人簡介</small></h2>
       <p>
-        我目前在國立臺灣大學擔任專任研究助理，研究以合成孔徑雷達干涉（InSAR）觀測地表變形，探討活動斷層、火山與地震相關的地殼活動。
+        我目前在國立臺灣大學擔任專任研究助理，研究以合成孔徑雷達干涉（InSAR）觀測地表變形，探討活動斷層、火山與地震相關的地殼活動，並測試不同衛星影像的干涉處理。
       </p>
       <p>
         大學就讀中國文化大學地質學系時開始接觸雷達衛星影像，應用於地震變形與海上浮石監測。碩士於國立中央大學地球科學學系，整合 InSAR 時間序列與 GNSS 觀測，研究美國黃石陷落火山口 2016–2021 年的地表變形。
       </p>
       <p>
-        目前參與臺灣中部活動斷層與地震危害度分析計畫及 Taiwan SAR Consortium，並以 ISCE2 與 ISCE3 測試多感測器 InSAR 處理流程。
+        目前參與臺灣中部活動斷層與地震危害度分析計畫及 Taiwan SAR Consortium，並以 ISCE2 與 ISCE3 測試 ALOS-4 與 NISAR 的干涉處理。
       </p>
       <p>
-        I am a research assistant at National Taiwan University, using Interferometric Synthetic Aperture Radar (InSAR) to study surface deformation related to active faults, volcanoes, and earthquakes.
+        I am a research assistant at National Taiwan University, using Interferometric Synthetic Aperture Radar (InSAR) to study surface deformation related to active faults, volcanoes, and earthquakes, and testing interferometric processing of imagery from different SAR satellites.
       </p>
       <p>
         I first worked with SAR imagery as an undergraduate in Geology at Chinese Culture University, applying it to coseismic deformation and pumice drift monitoring. For my M.S. at the Department of Earth Sciences, National Central University, I integrated InSAR time series and GNSS observations to study the 2016–2021 surface deformation of the Yellowstone caldera.
       </p>
       <p>
-        I am currently involved in an active-fault and seismic hazard project in central Taiwan and the Taiwan SAR Consortium, and I test multi-sensor InSAR processing with ISCE2 and ISCE3.
+        I am currently involved in an active-fault and seismic hazard project in central Taiwan and the Taiwan SAR Consortium, and I test ALOS-4 and NISAR interferometric processing with ISCE2 and ISCE3.
       </p>
       <div class="tags">
         <span>InSAR</span><span>Time-series Analysis</span><span>Surface Deformation</span>
