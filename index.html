@@ -104,6 +104,8 @@
     .tl-item h3 { font-size: 1.02rem; font-weight: 700; line-height: 1.5; }
     .tl-item .where { font-size: 0.92rem; color: var(--muted); }
     .tl-item p { font-size: 0.93rem; margin-top: 0.3rem; }
+    .tl-item ul.duties { font-size: 0.93rem; margin-top: 0.3rem; padding-left: 1.2rem; }
+    .tl-item ul.duties li + li { margin-top: 0.15rem; }
     .sub { font-size: 1rem; font-weight: 700; color: var(--muted); margin: 0 0 1rem; }
     .sub + .timeline { margin-bottom: 2.2rem; }
 
@@ -235,9 +237,12 @@
         <div class="tl-item now"><!-- class="now" = 實心圓點，代表目前 -->
           <div class="tl-date">2026.02 – 至今</div>
           <h3>專任研究助理 Research Assistant</h3>
-          <div class="where">國立臺灣大學 地理環境資源學系｜Surface and Crustal Dynamics Lab</div>
-          <p>計畫主持人：莊昀叡 副教授</p>
-          <p>參與「臺灣中部都會區與重要科學園區活動斷層與地震危害度分析」計畫，負責 InSAR 地表變形分析；並進行多感測器 InSAR 處理測試（2026 熊本地震）。</p>
+          <div class="where">國立臺灣大學 National Taiwan University｜地理環境資源學系</div>
+          <p>計畫主持人：莊昀叡 副教授｜Surface and Crustal Dynamics Lab</p>
+          <ul class="duties">
+            <li>臺灣中部都會區與重要科學園區活動斷層與地震危害度分析：InSAR 地表變形分析</li>
+            <li>Taiwan SAR Consortium：SAR 影像測試</li>
+          </ul>
         </div>
         <!-- 新增經歷：複製一整個 <div class="tl-item">…</div> -->
       </div>
@@ -248,12 +253,13 @@
           <div class="tl-date">2023.09 – 2026.01</div>
           <h3>碩士，地球科學學系地球物理碩士班</h3>
           <div class="where">國立中央大學 National Central University｜M.S. in Geophysics</div>
-          <p>指導教授：張午龍 教授｜論文研究：黃石陷落火山口 2016–2021 年地表變形（InSAR 與 GNSS）</p>
+          <p>指導教授：張午龍 副教授｜Crustal Deformation Research Group<br>碩士論文：<a href="https://hdl.handle.net/11296/re9g4v" target="_blank" rel="noopener">從InSAR與GNSS觀測探討2016至2021年間黃石陷落火山口的地表變形</a></p>
         </div>
         <div class="tl-item">
           <div class="tl-date">2019.09 – 2023.06</div>
           <h3>學士，地質學系</h3>
           <div class="where">中國文化大學 Chinese Culture University</div>
+          <p>指導教授：吳善薇 助理教授</p>
         </div>
         <!-- 新增學歷：複製一整個 <div class="tl-item">…</div> -->
       </div>
@@ -277,17 +283,6 @@
         </article>
 
         <article class="card">
-          <div class="img"><img src="images/yellowstone.jpg" alt="黃石陷落火山口 2016–2018 與 2019–2021 DInSAR 干涉圖"></div>
-          <div class="body">
-            <div class="meta">2024 – 2026 · 碩士研究｜國立中央大學</div>
-            <h3>黃石陷落火山口 2016–2021 年地表變形：InSAR 與 GNSS 觀測</h3>
-            <p>以 Sentinel-1 SBAS-InSAR 時間序列結合 GNSS，重建黃石 2016–2021 年的地表變形。陷落火山口持續以每年約 2–3 公分下沉；Norris 間歇泉盆地 2016–2019 年抬升、2019–2021 年轉為下沉；並首次在 Madison Junction 觀測到持續抬升與向西的水平位移，可能與淺部流體聚集有關。</p>
-            <div class="chips"><span>Sentinel-1</span><span>SBAS-InSAR</span><span>GNSS</span><span>Yellowstone</span></div>
-            <div class="venues"><b>發表於</b> TGA 2024 · TGA 2025 · ISRS 2025 · 台日地殼變形研討會 2025 · 測地學會研討會 2026</div>
-          </div>
-        </article>
-
-        <article class="card">
           <div class="img">【研究成果圖 3：熊本地震干涉圖】</div><!-- 有圖後換成 <img src="images/kumamoto.jpg" alt="…"> -->
           <div class="body">
             <div class="meta">2026 · 國立臺灣大學</div>
@@ -295,6 +290,39 @@
             <p>測試整合多個 SAR 衛星資料的 InSAR 處理流程，並以 2026 年熊本地震的同震變形作為案例。【補一兩句：用了哪些衛星、主要發現。】</p>
             <div class="chips"><span>Multi-sensor InSAR</span><span>Coseismic Deformation</span><span>Kumamoto</span></div>
             <div class="venues"><b>發表於</b> JAXA PI Meeting 2026</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="img"><img src="images/yellowstone.jpg" alt="黃石陷落火山口 2016–2018 與 2019–2021 DInSAR 干涉圖"></div>
+          <div class="body">
+            <div class="meta">2024 – 2026 · 碩士研究｜國立中央大學</div>
+            <h3>黃石陷落火山口 2016–2021 年地表變形：InSAR 與 GNSS 觀測</h3>
+            <p>以 Sentinel-1 SBAS-InSAR 時間序列結合 GNSS，重建黃石 2016–2021 年的地表變形。陷落火山口持續以每年約 2–3 公分下沉；Norris 間歇泉盆地 2016–2019 年抬升、2019–2021 年轉為下沉；並首次在 Madison Junction 觀測到持續抬升與向西的水平位移，可能與淺部流體聚集有關。</p>
+            <div class="chips"><span>Sentinel-1</span><span>SBAS-InSAR</span><span>GNSS</span><span>Yellowstone</span></div>
+            <div class="venues"><b>碩士論文</b> <a href="https://hdl.handle.net/11296/re9g4v" target="_blank" rel="noopener">國立中央大學（2026）</a><br><b>發表於</b> TGA 2024 · TGA 2025 · ISRS 2025（Oral）· 台日地殼變形研討會 2025 · 測地學會研討會 2026</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="img"><img src="images/pumice.jpg" alt="2021 年 12 月 10 日 Sentinel-1 衛星影像與浮石漂流位置"></div>
+          <div class="body">
+            <div class="meta">2021 – 2023 · 大學專題｜中國文化大學</div>
+            <h3>應用衛星影像監測 2021 年福德岡之場浮石漂流至臺灣沿海</h3>
+            <p>2021 年 8 月日本海底火山福德岡之場噴發，產生的浮石隨黑潮漂流至臺灣。利用 Sentinel-1 雷達影像不受雲層影響的特性，以反向散射強度差異監測臺灣沿海浮石的漂流位置，並與海洋委員會的通報紀錄比對。</p>
+            <div class="chips"><span>Sentinel-1</span><span>SAR Backscatter</span><span>Pumice</span><span>SNAP</span></div>
+            <div class="venues"><b>發表於</b> TGA 2023</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="img"><img src="images/yilan.jpg" alt="2021 年宜蘭地震 Sentinel-1 DInSAR 位移結果圖"></div>
+          <div class="body">
+            <div class="meta">2021 – 2022 · 大學專題｜中國文化大學</div>
+            <h3>應用 Sentinel-1 衛星影像與 SNAP 監測宜蘭地區地表變形</h3>
+            <p>以 2021 年 10 月 24 日宜蘭 Mw 6.2 地震為例，使用 Sentinel-1 影像進行 DInSAR 差分干涉。震央附近呈地表下降趨勢，配合逆斷層型態的震源機制，推測與菲律賓海板塊隱沒活動有關。</p>
+            <div class="chips"><span>Sentinel-1</span><span>DInSAR</span><span>SNAP</span><span>宜蘭地震</span></div>
+            <div class="venues"><b>發表於</b> TGA 2022</div>
           </div>
         </article>
 
@@ -307,11 +335,10 @@
       <h2>Publications <small>著作與發表</small></h2>
       <ol class="pubs">
         <li>
-          <span class="me">Chen, H.-X.</span>, 【Coauthor, A.】 (【年份】). 【論文或海報標題】.
-          <span class="venue">【期刊或研討會名稱，例如：臺灣地球科學聯合學術研討會（TGA）】</span>.
-          <a href="#">[PDF]</a>
+          <span class="me">陳虹瑄</span>（2026）。從InSAR與GNSS觀測探討2016至2021年間黃石陷落火山口的地表變形。<span class="venue">碩士論文，國立中央大學</span>。
+          <a href="https://hdl.handle.net/11296/re9g4v" target="_blank" rel="noopener">[臺灣博碩士論文知識加值系統]</a>
         </li>
-        <!-- 新增：複製一整個 <li>…</li>；沒有著作可以把整個 section 刪掉 -->
+        <!-- 新增：複製一整個 <li>…</li>（期刊論文放最上面） -->
       </ol>
 
       <p class="sub">研討會發表 Conference Presentations</p>
@@ -335,9 +362,17 @@
         <li>
           <span class="yr">2025</span>
           <div>
-            <div class="t">Deformation of the Yellowstone Caldera from InSAR and GNSS Observations, 2016–2021<span class="type">Poster ×3</span></div>
+            <div class="t">Deformation of the Yellowstone Caldera from InSAR and GNSS Observations, 2016–2021<span class="type">Oral</span></div>
             <div class="au"><span class="me">Hong-Xuan Chen</span>, Wu-Lung Chang</div>
-            <div class="venue">Taiwan Geosciences Assembly (TGA) 2025 · International Symposium on Remote Sensing (ISRS) 2025 · 2025 台日地殼變形研討會</div>
+            <div class="venue">International Symposium on Remote Sensing (ISRS) 2025</div>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2025</span>
+          <div>
+            <div class="t">Deformation of the Yellowstone Caldera from InSAR and GNSS Observations, 2016–2021<span class="type">Poster ×2</span></div>
+            <div class="au"><span class="me">Hong-Xuan Chen</span>, Wu-Lung Chang</div>
+            <div class="venue">Taiwan Geosciences Assembly (TGA) 2025 · 2025 台日地殼變形研討會</div>
           </div>
         </li>
         <li>
@@ -345,7 +380,23 @@
           <div>
             <div class="t">由 InSAR 時間序列探討 2017–2021 黃石火山之地表變形<span class="type">學生壁報比賽</span></div>
             <div class="au"><span class="me">陳虹瑄</span>、張午龍</div>
-            <div class="venue">Taiwan Geosciences Assembly (TGA) 2024｜2024 地質與地球物理年會</div>
+            <div class="venue">Taiwan Geosciences Assembly (TGA) 2024｜2024 臺灣地球科學聯合學術研討會</div>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2023</span>
+          <div>
+            <div class="t">應用衛星影像監測 2021 年日本海底火山福德岡之場浮石漂流至台灣沿海情形<span class="type">學生壁報比賽</span></div>
+            <div class="au"><span class="me">陳虹瑄</span>、吳善薇</div>
+            <div class="venue">Taiwan Geosciences Assembly (TGA) 2023｜2023 臺灣地球科學聯合學術研討會</div>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2022</span>
+          <div>
+            <div class="t">應用 Sentinel-1 衛星影像與 SNAP 監測宜蘭地區地表變形<span class="type">Poster</span></div>
+            <div class="au"><span class="me">陳虹瑄</span>、吳善薇</div>
+            <div class="venue">Taiwan Geosciences Assembly (TGA) 2022｜2022 臺灣地球科學聯合學術研討會</div>
           </div>
         </li>
         <!-- 新增：複製一整個 <li>…</li>，放在最上面（新的在前） -->
