@@ -148,7 +148,7 @@ var LAND_DOTS=[-171,-84,-144,-84,-135,-84,-126,-84,-117,-84,-108,-84,-99,-84,-90
 (function () {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.documentElement.classList.add("anim");
-  var els = document.querySelectorAll("main section > h2, main section > p, main section > .tags, .timeline .tl-item, .sub, .card, ol.pubs li, ul.confs li");
+  var els = document.querySelectorAll("main section > h2, main section > p, main section > .tags, .timeline .tl-item, .sub, .card, .feature, ol.pubs li, ul.confs li");
   els.forEach(function (el) { el.classList.add("reveal"); });
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
