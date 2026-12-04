@@ -190,6 +190,10 @@
     .feature .chips span { font-size: .75rem; padding: .1rem .55rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--card); }
     .feature .venues { font-size: .8rem; color: var(--muted); margin-top: .8rem; padding-top: .6rem; border-top: 1px dashed var(--line); }
     .feature .venues b { color: var(--text); font-weight: 500; }
+    .seg { display: inline-flex; margin: 0 auto .6rem; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--card); }
+    .feature .media > .seg { display: flex; width: max-content; }
+    .seg button { font: inherit; font-size: .8rem; border: 0; background: transparent; color: var(--muted); padding: .25rem .9rem; border-radius: 999px; cursor: pointer; }
+    .seg button.on { background: var(--accent); color: #fff; }
     .cbar { display: block; width: 78%; max-width: 420px; margin: .6rem auto 0; }
     .cbar.small { width: 66%; }
     .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
@@ -339,21 +343,25 @@
 
       <article class="feature">
         <div class="media">
+          <div class="seg" role="tablist" aria-label="軌道方向">
+            <button type="button" class="on" data-track="asc">升軌 Ascending</button>
+            <button type="button" data-track="dsc">降軌 Descending</button>
+          </div>
           <div class="compare" style="--pos:50%">
-            <img src="yellowstone-2019-2021.jpg" alt="黃石 2019–2021 年 LOS 速度圖">
-            <img class="top" src="yellowstone-2016-2018.jpg" alt="黃石 2016–2018 年 LOS 速度圖">
+            <img class="base" src="yellowstone-asc-2019-2021.jpg" alt="黃石 2019–2021 年升軌 LOS 速度圖">
+            <img class="top" src="yellowstone-asc-2016-2018.jpg" alt="黃石 2016–2018 年升軌 LOS 速度圖">
             <span class="tag l">2016–2018</span><span class="tag r">2019–2021</span>
             <div class="bar"><span class="knob">⇆</span></div>
             <input type="range" min="0" max="100" value="50" aria-label="拖動比較兩個時期">
           </div>
           <img class="cbar" src="yellowstone-colorbar.png" alt="LOS 速度色階：−20 到 20 mm/yr">
-          <p class="hint">← 拖動中間的分隔線比較兩個時期 →　<a href="yellowstone-full.jpg" target="_blank" rel="noopener">看完整大圖</a></p>
+          <p class="hint">← 拖動中間的分隔線比較兩個時期 →　<a href="yellowstone-full.jpg" target="_blank" rel="noopener">看完整大圖（四張）</a></p>
         </div>
         <div class="text">
           <div class="meta">2024 – 2026 · 碩士研究｜國立中央大學</div>
           <h3>黃石陷落火山口 2016–2021 年地表變形：InSAR 與 GNSS 觀測</h3>
-          <p>以 Sentinel-1 SBAS-InSAR 時間序列結合 GNSS，重建黃石 2016–2021 年的地表變形。陷落火山口持續以每年約 2–3 公分下沉；Norris 間歇泉盆地 2016–2019 年抬升、2019–2021 年轉為下沉；並首次在 Madison Junction 觀測到持續抬升與向西的水平位移，可能與淺部流體聚集有關。</p>
-          <div class="chips"><span>Sentinel-1</span><span>SBAS-InSAR</span><span>GNSS</span><span>Yellowstone</span></div>
+          <p>以 Sentinel-1 SBAS-InSAR 時間序列結合 GNSS，重建黃石 2016–2021 年的地表變形。陷落火山口持續以每年約 2–3 公分下沉；Norris 間歇泉盆地 2016–2019 年抬升、2019–2021 年轉為下沉；並首次在 Madison Junction 觀測到持續抬升與向西的水平位移。</p>
+          <div class="chips"><span>SBAS-InSAR</span><span>GNSS</span><span>Yellowstone</span></div>
           <div class="venues"><b>碩士論文</b> <a href="https://hdl.handle.net/11296/re9g4v" target="_blank" rel="noopener">國立中央大學（2026）</a><br><b>發表於</b> 2024 地質地物年會 · 2025 臺灣地球科學聯合學術研討會 · ISRS 2025（Oral）· 2025 台日地殼變形研討會 · 2026 測地學會研討會</div>
         </div>
       </article>
@@ -361,13 +369,13 @@
       <article class="feature">
         <div class="media">
           <div class="grid4">
-            <a href="kumamoto-nisar-asc.jpg" target="_blank" rel="noopener"><img src="kumamoto-nisar-asc.jpg" alt="NISAR 升軌干涉圖"><span class="tag">NISAR 升軌</span></a>
-            <a href="kumamoto-nisar-dsc.jpg" target="_blank" rel="noopener"><img src="kumamoto-nisar-dsc.jpg" alt="NISAR 降軌干涉圖"><span class="tag">NISAR 降軌</span></a>
-            <a href="kumamoto-alos4-asc.jpg" target="_blank" rel="noopener"><img src="kumamoto-alos4-asc.jpg" alt="ALOS-4 升軌干涉圖"><span class="tag">ALOS-4 升軌</span></a>
-            <a href="kumamoto-alos2-alos4-dsc.jpg" target="_blank" rel="noopener"><img src="kumamoto-alos2-alos4-dsc.jpg" alt="ALOS-2 與 ALOS-4 降軌干涉圖"><span class="tag">ALOS-2 &amp; ALOS-4 降軌</span></a>
+            <a href="kumamoto-full.jpg" target="_blank" rel="noopener"><img src="kumamoto-nisar-asc.jpg" alt="NISAR 升軌干涉圖"><span class="tag">NISAR 升軌</span></a>
+            <a href="kumamoto-full.jpg" target="_blank" rel="noopener"><img src="kumamoto-nisar-dsc.jpg" alt="NISAR 降軌干涉圖"><span class="tag">NISAR 降軌</span></a>
+            <a href="kumamoto-full.jpg" target="_blank" rel="noopener"><img src="kumamoto-alos4-asc.jpg" alt="ALOS-4 升軌干涉圖"><span class="tag">ALOS-4 升軌</span></a>
+            <a href="kumamoto-full.jpg" target="_blank" rel="noopener"><img src="kumamoto-alos2-alos4-dsc.jpg" alt="ALOS-2 與 ALOS-4 降軌干涉圖"><span class="tag">ALOS-2 &amp; ALOS-4 降軌</span></a>
           </div>
           <img class="cbar small" src="kumamoto-colorbar.png" alt="干涉相位色階：−π 到 π">
-          <p class="hint">點任一張圖可放大</p>
+          <p class="hint">點任一張圖看完整大圖</p>
         </div>
         <div class="text">
           <div class="meta">2026 · 國立臺灣大學</div>
@@ -488,6 +496,16 @@
     });
   }, { rootMargin: "-40% 0px -55% 0px" });
   document.querySelectorAll("main section").forEach(s => obs.observe(s));
+  // 升軌 / 降軌 切換
+  document.querySelectorAll(".seg button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.dataset.track, media = b.closest(".media"), lab = t === "asc" ? "升軌" : "降軌";
+      media.querySelectorAll(".seg button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      var base = media.querySelector(".compare img.base"), top = media.querySelector(".compare img.top");
+      base.src = "yellowstone-" + t + "-2019-2021.jpg"; base.alt = "黃石 2019–2021 年" + lab + " LOS 速度圖";
+      top.src = "yellowstone-" + t + "-2016-2018.jpg"; top.alt = "黃石 2016–2018 年" + lab + " LOS 速度圖";
+    });
+  });
   // 對比滑桿
   document.querySelectorAll(".compare").forEach(function (c) {
     var r = c.querySelector("input");
