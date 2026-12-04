@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hong Xuan Chen | 陳○○</title><!-- 修改：中文姓名 -->
-  <meta name="description" content="Hong Xuan Chen — NTU Disaster Geomatics. InSAR, surface deformation, active faults and seismic hazard in Taiwan.">
+  <title>Hong-Xuan Chen | 陳虹瑄</title>
+  <meta name="description" content="Hong-Xuan Chen — Surface and Crustal Dynamics Lab, Department of Geography, National Taiwan University. InSAR, surface deformation, active faults and seismic hazard in Taiwan.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -135,6 +135,20 @@
     ol.pubs .me { font-weight: 700; }
     ol.pubs .venue { font-style: italic; color: var(--muted); }
 
+    /* 研討會發表 */
+    ul.confs { list-style: none; }
+    ul.confs li { display: grid; grid-template-columns: 3.6rem 1fr; gap: 0.9rem; padding: 0.9rem 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+    ul.confs li:first-child { border-top: 0; padding-top: 0; }
+    ul.confs .yr { color: var(--accent); font-weight: 500; font-size: 0.9rem; padding-top: 0.05rem; }
+    ul.confs .t { font-weight: 700; line-height: 1.55; }
+    ul.confs .au { color: var(--text); }
+    ul.confs .me { font-weight: 700; }
+    ul.confs .venue { font-style: italic; color: var(--muted); }
+    #publications .sub { margin-top: 2.2rem; }
+    .card .venues { font-size: 0.8rem; color: var(--muted); margin-top: 0.7rem; padding-top: 0.6rem; border-top: 1px dashed var(--line); }
+    .card .venues b { color: var(--text); font-weight: 500; }
+    ul.confs .type { display: inline-block; margin-left: 0.4rem; font-size: 0.72rem; font-weight: 500; padding: 0 0.5rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); vertical-align: 0.1em; }
+
     footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.5rem; }
 
     /* ===== 螢幕較矮（或瀏覽器放大）時，左側欄縮小間距 ===== */
@@ -168,11 +182,12 @@
 
   <!-- ================= 左側欄：個人資訊 ================= -->
   <aside>
-    <img class="avatar" src="photo.jpg" alt="Hong Xuan Chen">
-    <h1>Hong Xuan Chen<br><span class="zh">陳○○</span></h1><!-- 修改：中文姓名 -->
+    <img class="avatar" src="photo.jpg" alt="Hong-Xuan Chen">
+    <h1>Hong-Xuan Chen<br><span class="zh">陳虹瑄</span></h1>
     <p class="role">
-      【職稱，例如：碩士生 / 博士生】<br>
-      Disaster Geomatics Lab<br>
+      專任研究助理 Research Assistant<br>
+      Surface and Crustal Dynamics Lab<br>
+      Department of Geography<br>
       National Taiwan University
     </p>
     <nav>
@@ -196,11 +211,11 @@
     <section id="about">
       <h2>About <small>個人簡介</small></h2>
       <p>
-        我目前在國立臺灣大學災害測量研究室擔任【職稱】，研究以合成孔徑雷達干涉（InSAR）
+        我目前在國立臺灣大學地理環境資源學系莊昀叡副教授的 Surface and Crustal Dynamics Lab 擔任專任研究助理，研究以合成孔徑雷達干涉（InSAR）
         觀測地表變形，並應用於臺灣活動斷層與地震危害評估。【可再補一兩句：研究動機、興趣或未來方向。】
       </p>
       <p>
-        I am a 【title】 at the Disaster Geomatics Lab, National Taiwan University. My research applies
+        I am a research assistant in the Surface and Crustal Dynamics Lab (PI: Prof. Ray Y. Chuang), Department of Geography, National Taiwan University. My research applies
         Interferometric Synthetic Aperture Radar (InSAR) to measure surface deformation and to better
         understand active faults and seismic hazard in Taiwan.
       </p>
@@ -215,36 +230,32 @@
     <section id="experience">
       <h2>Experience <small>學經歷</small></h2>
 
-      <p class="sub">學歷 Education</p>
-      <div class="timeline">
-        <div class="tl-item now"><!-- class="now" = 實心圓點，代表目前 -->
-          <div class="tl-date">【2024】 – 至今</div>
-          <h3>【碩士／博士】，【系所名稱】</h3>
-          <div class="where">國立臺灣大學 National Taiwan University</div>
-          <p>指導教授：【○○○ 教授】｜研究室：災害測量研究室</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">【2020 – 2024】</div>
-          <h3>【學士】，【系所名稱】</h3>
-          <div class="where">【學校名稱】</div>
-        </div>
-        <!-- 新增學歷：複製一整個 <div class="tl-item">…</div> -->
-      </div>
-
       <p class="sub">經歷 Experience</p>
       <div class="timeline">
-        <div class="tl-item now">
-          <div class="tl-date">【2026】 – 至今</div>
-          <h3>計畫研究人員（InSAR 地表變形分析）</h3>
-          <div class="where">臺灣中部都會區與重要科學園區活動斷層與地震危害度分析</div>
-          <p>【一句話描述你的工作，例如：負責 Sentinel-1 時序 InSAR 處理與斷層周邊變形分析。】</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">【年份】</div>
-          <h3>【職稱／角色，例如：課程助教、實習、研討會口頭報告】</h3>
-          <div class="where">【單位】</div>
+        <div class="tl-item now"><!-- class="now" = 實心圓點，代表目前 -->
+          <div class="tl-date">2026.02 – 至今</div>
+          <h3>專任研究助理 Research Assistant</h3>
+          <div class="where">國立臺灣大學 地理環境資源學系｜Surface and Crustal Dynamics Lab</div>
+          <p>計畫主持人：莊昀叡 副教授</p>
+          <p>參與「臺灣中部都會區與重要科學園區活動斷層與地震危害度分析」計畫，負責 InSAR 地表變形分析；並進行多感測器 InSAR 處理測試（2026 熊本地震）。</p>
         </div>
         <!-- 新增經歷：複製一整個 <div class="tl-item">…</div> -->
+      </div>
+
+      <p class="sub">學歷 Education</p>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">2023.09 – 2026.01</div>
+          <h3>碩士，地球科學學系地球物理碩士班</h3>
+          <div class="where">國立中央大學 National Central University｜M.S. in Geophysics</div>
+          <p>指導教授：張午龍 教授｜論文研究：黃石陷落火山口 2016–2021 年地表變形（InSAR 與 GNSS）</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2019.09 – 2023.06</div>
+          <h3>學士，地質學系</h3>
+          <div class="where">中國文化大學 Chinese Culture University</div>
+        </div>
+        <!-- 新增學歷：複製一整個 <div class="tl-item">…</div> -->
       </div>
     </section>
 
@@ -266,22 +277,24 @@
         </article>
 
         <article class="card">
-          <div class="img">【研究成果圖 2】</div>
+          <div class="img"><img src="images/yellowstone.jpg" alt="黃石陷落火山口 2016–2018 與 2019–2021 DInSAR 干涉圖"></div>
           <div class="body">
-            <div class="meta">【年份】 · 【論文／研討會／課程專題】</div>
-            <h3>【研究標題 2】</h3>
-            <p>【兩三句說明研究內容與成果。】</p>
-            <div class="chips"><span>【關鍵字】</span><span>【關鍵字】</span></div>
+            <div class="meta">2024 – 2026 · 碩士研究｜國立中央大學</div>
+            <h3>黃石陷落火山口 2016–2021 年地表變形：InSAR 與 GNSS 觀測</h3>
+            <p>以 Sentinel-1 SBAS-InSAR 時間序列結合 GNSS，重建黃石 2016–2021 年的地表變形。陷落火山口持續以每年約 2–3 公分下沉；Norris 間歇泉盆地 2016–2019 年抬升、2019–2021 年轉為下沉；並首次在 Madison Junction 觀測到持續抬升與向西的水平位移，可能與淺部流體聚集有關。</p>
+            <div class="chips"><span>Sentinel-1</span><span>SBAS-InSAR</span><span>GNSS</span><span>Yellowstone</span></div>
+            <div class="venues"><b>發表於</b> TGA 2024 · TGA 2025 · ISRS 2025 · 台日地殼變形研討會 2025 · 測地學會研討會 2026</div>
           </div>
         </article>
 
         <article class="card">
-          <div class="img">【研究成果圖 3】</div>
+          <div class="img">【研究成果圖 3：熊本地震干涉圖】</div><!-- 有圖後換成 <img src="images/kumamoto.jpg" alt="…"> -->
           <div class="body">
-            <div class="meta">【年份】 · 【類型】</div>
-            <h3>【研究標題 3】</h3>
-            <p>【兩三句說明研究內容與成果。】</p>
-            <div class="chips"><span>【關鍵字】</span><span>【關鍵字】</span></div>
+            <div class="meta">2026 · 國立臺灣大學</div>
+            <h3>多感測器 InSAR 處理測試：以 2026 年熊本地震為例</h3>
+            <p>測試整合多個 SAR 衛星資料的 InSAR 處理流程，並以 2026 年熊本地震的同震變形作為案例。【補一兩句：用了哪些衛星、主要發現。】</p>
+            <div class="chips"><span>Multi-sensor InSAR</span><span>Coseismic Deformation</span><span>Kumamoto</span></div>
+            <div class="venues"><b>發表於</b> JAXA PI Meeting 2026</div>
           </div>
         </article>
 
@@ -294,15 +307,52 @@
       <h2>Publications <small>著作與發表</small></h2>
       <ol class="pubs">
         <li>
-          <span class="me">Chen, H. X.</span>, 【Coauthor, A.】 (【年份】). 【論文或海報標題】.
+          <span class="me">Chen, H.-X.</span>, 【Coauthor, A.】 (【年份】). 【論文或海報標題】.
           <span class="venue">【期刊或研討會名稱，例如：臺灣地球科學聯合學術研討會（TGA）】</span>.
           <a href="#">[PDF]</a>
         </li>
         <!-- 新增：複製一整個 <li>…</li>；沒有著作可以把整個 section 刪掉 -->
       </ol>
+
+      <p class="sub">研討會發表 Conference Presentations</p>
+      <ul class="confs">
+        <li>
+          <span class="yr">2026</span>
+          <div>
+            <div class="t">Testing Multi-Sensor InSAR Processing: A Case Study of the 2026 Kumamoto Earthquake<span class="type">Poster</span></div>
+            <div class="au"><span class="me">Hong-Xuan Chen</span>, Ray Y. Chuang</div>
+            <div class="venue">JAXA PI Meeting 2026</div>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2026</span>
+          <div>
+            <div class="t">從 InSAR 與 GNSS 觀測探討 2016 至 2021 年間黃石陷落火山口的地表變形<span class="type">Poster</span></div>
+            <div class="au"><span class="me">陳虹瑄</span>、張午龍</div>
+            <div class="venue">2026 測地學會研討會</div>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2025</span>
+          <div>
+            <div class="t">Deformation of the Yellowstone Caldera from InSAR and GNSS Observations, 2016–2021<span class="type">Poster ×3</span></div>
+            <div class="au"><span class="me">Hong-Xuan Chen</span>, Wu-Lung Chang</div>
+            <div class="venue">Taiwan Geosciences Assembly (TGA) 2025 · International Symposium on Remote Sensing (ISRS) 2025 · 2025 台日地殼變形研討會</div>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2024</span>
+          <div>
+            <div class="t">由 InSAR 時間序列探討 2017–2021 黃石火山之地表變形<span class="type">學生壁報比賽</span></div>
+            <div class="au"><span class="me">陳虹瑄</span>、張午龍</div>
+            <div class="venue">Taiwan Geosciences Assembly (TGA) 2024｜2024 地質與地球物理年會</div>
+          </div>
+        </li>
+        <!-- 新增：複製一整個 <li>…</li>，放在最上面（新的在前） -->
+      </ul>
     </section>
 
-    <footer>© <span id="year"></span> Hong Xuan Chen · Last updated 【2026-12】</footer>
+    <footer>© <span id="year"></span> Hong-Xuan Chen · Last updated 【2026-12】</footer>
   </main>
 </div>
 
