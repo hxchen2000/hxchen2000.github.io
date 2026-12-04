@@ -242,6 +242,18 @@
     .timeline.award-list .tl-item::before { width: 22px; height: 22px; left: calc(-1.8rem - 4px); top: 0.2rem; border: 0; border-radius: 0; background: var(--accent); -webkit-mask: var(--cap) center / contain no-repeat; mask: var(--cap) center / contain no-repeat; }
     .award-badge { display: inline-block; margin-left: .4rem; font-size: .72rem; font-weight: 500; padding: 0 .5rem; border-radius: 999px; background: #fdf0d2; color: #8a5a00; vertical-align: .1em; }
 
+
+    /* ===== 簡介 ===== */
+    .tagline { font-family: "Source Serif 4", "Noto Sans TC", serif; font-size: 1.6rem; font-weight: 700; line-height: 1.5; margin-bottom: 1.2rem; }
+    .tagline mark { background: linear-gradient(transparent 60%, rgba(15,110,110,.28) 60%); color: inherit; padding: 0 .12em; }
+    @media (prefers-color-scheme: dark) { .tagline mark { background: linear-gradient(transparent 60%, rgba(95,196,184,.35) 60%); } }
+    .en-bio { margin-top: 1rem; padding-top: .7rem; border-top: 1px dashed var(--line); }
+    .en-bio summary { cursor: pointer; font-size: .88rem; font-weight: 500; color: var(--accent); width: max-content; list-style: none; }
+    .en-bio summary::-webkit-details-marker { display: none; }
+    .en-bio summary::before { content: "▸"; display: inline-block; margin-right: .35rem; transition: transform .2s ease; }
+    .en-bio[open] summary::before { transform: rotate(90deg); }
+    .en-bio p { font-size: .9rem; color: var(--muted); margin-top: .6rem; }
+
     footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.5rem; }
 
     /* ===== 螢幕較矮（或瀏覽器放大）時，左側欄縮小間距 ===== */
@@ -305,28 +317,19 @@
     <!-- ===== 簡介 ===== -->
     <section id="about">
       <h2>About <small>個人簡介</small></h2>
-      <p>
-        我目前在國立臺灣大學擔任專任研究助理，研究以合成孔徑雷達干涉（InSAR）觀測地表變形，探討活動斷層、火山與地震相關的地殼活動，並測試不同衛星影像的干涉處理。
-      </p>
-      <p>
-        大學就讀中國文化大學地質學系時開始接觸雷達衛星影像，應用於地震變形與海上浮石監測。碩士於國立中央大學地球科學學系，整合 InSAR 時間序列與 GNSS 觀測，研究美國黃石陷落火山口 2016–2021 年的地表變形。
-      </p>
-      <p>
-        目前參與臺灣中部活動斷層與地震危害度分析計畫及 Taiwan SAR Consortium，並以 ISCE2 與 ISCE3 測試 ALOS-4 與 NISAR 的干涉處理。
-      </p>
-      <p>
-        I am a research assistant at National Taiwan University, using Interferometric Synthetic Aperture Radar (InSAR) to study surface deformation related to active faults, volcanoes, and earthquakes, and testing interferometric processing of imagery from different SAR satellites.
-      </p>
-      <p>
-        I first worked with SAR imagery as an undergraduate in Geology at Chinese Culture University, applying it to coseismic deformation and pumice drift monitoring. For my M.S. at the Department of Earth Sciences, National Central University, I integrated InSAR time series and GNSS observations to study the 2016–2021 surface deformation of the Yellowstone caldera.
-      </p>
-      <p>
-        I am currently involved in an active-fault and seismic hazard project in central Taiwan and the Taiwan SAR Consortium, and I test ALOS-4 and NISAR interferometric processing with ISCE2 and ISCE3.
-      </p>
+      <p class="tagline">用衛星雷達，看見地表的<mark>細微變形</mark>。</p>
+      <p>我目前在國立臺灣大學擔任專任研究助理，研究以合成孔徑雷達干涉（InSAR）觀測地表變形，探討活動斷層、火山與地震相關的地殼活動，並測試不同衛星影像的干涉處理。</p>
+      <p>大學就讀中國文化大學地質學系時開始接觸雷達衛星影像，應用於地震變形與海上浮石監測。碩士於國立中央大學地球科學學系，整合 InSAR 時間序列與 GNSS 觀測，研究美國黃石陷落火山口 2016–2021 年的地表變形。</p>
+      <p>目前參與臺灣中部活動斷層與地震危害度分析計畫及 Taiwan SAR Consortium，並以 ISCE2 與 ISCE3 測試 ALOS-4 與 NISAR 的干涉處理。</p>
+      <details class="en-bio">
+        <summary>English</summary>
+        <p>I am a research assistant at National Taiwan University, using Interferometric Synthetic Aperture Radar (InSAR) to study surface deformation related to active faults, volcanoes, and earthquakes, and testing interferometric processing of imagery from different SAR satellites.</p>
+        <p>I first worked with SAR imagery as an undergraduate in Geology at Chinese Culture University, applying it to coseismic deformation and pumice drift monitoring. For my M.S. at the Department of Earth Sciences, National Central University, I integrated InSAR time series and GNSS observations to study the 2016–2021 surface deformation of the Yellowstone caldera.</p>
+        <p>I am currently involved in an active-fault and seismic hazard project in central Taiwan and the Taiwan SAR Consortium, and I test ALOS-4 and NISAR interferometric processing with ISCE2 and ISCE3.</p>
+      </details>
       <div class="tags">
         <span>InSAR</span><span>Time-series Analysis</span><span>Surface Deformation</span>
         <span>Remote Sensing</span>
-        <!-- 修改：增減關鍵字 -->
       </div>
     </section>
 
