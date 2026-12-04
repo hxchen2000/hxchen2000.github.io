@@ -182,6 +182,7 @@
     .feature .pic { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--card); cursor: zoom-in; transition: transform .25s ease, box-shadow .25s ease; }
     .feature .pic:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
     .feature .pic img { width: 100%; }
+    .pending { display: inline-block; margin-left: .5rem; font-size: .72rem; font-weight: 500; padding: 0 .55rem; border-radius: 999px; border: 1px dashed var(--accent); color: var(--accent); vertical-align: .15em; }
     .feature .pic.placeholder { aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); font-size: .9rem; cursor: default; }
     .feature .meta { font-size: .8rem; color: var(--muted); }
     .feature h3 { font-size: 1.1rem; line-height: 1.5; margin-top: .2rem; }
@@ -216,6 +217,19 @@
       .feature:nth-of-type(even) .media { order: 0; }
     }
 
+
+    /* ===== 大頭貼外框：衛星軌道 ===== */
+    .avatar-wrap { position: relative; width: max-content; margin: 14px 0 0 14px; }
+    .avatar-wrap .orbit { position: absolute; inset: -14px; border-radius: 50%; border: 1.5px dashed rgba(15,110,110,.45); animation: orbit 24s linear infinite; pointer-events: none; }
+    @media (prefers-color-scheme: dark) { .avatar-wrap .orbit { border-color: rgba(95,196,184,.5); } }
+    .avatar-wrap .sat { position: absolute; top: -13px; left: 50%; width: 26px; height: 26px; margin-left: -13px; color: var(--accent); background: var(--bg); border-radius: 50%; }
+    .avatar-wrap .sat svg { width: 100%; height: 100%; fill: currentColor; }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    /* ===== 獲獎 ===== */
+    .timeline.award-list { --cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10v2h4v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V19h3v2H8v-2h3v-3.1A5 5 0 0 1 7.6 13 5 5 0 0 1 3 8V5h4V3zm10 4v4a3 3 0 0 0 2-3V7h-2zM5 7v1a3 3 0 0 0 2 3V7H5z'/%3E%3C/svg%3E"); }
+    .timeline.award-list .tl-item::before { width: 22px; height: 22px; left: calc(-1.8rem - 4px); top: 0.2rem; border: 0; border-radius: 0; background: var(--accent); -webkit-mask: var(--cap) center / contain no-repeat; mask: var(--cap) center / contain no-repeat; }
+    .award-badge { display: inline-block; margin-left: .4rem; font-size: .72rem; font-weight: 500; padding: 0 .5rem; border-radius: 999px; background: #fdf0d2; color: #8a5a00; vertical-align: .1em; }
+
     footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.5rem; }
 
     /* ===== 螢幕較矮（或瀏覽器放大）時，左側欄縮小間距 ===== */
@@ -249,7 +263,10 @@
 
   <!-- ================= 左側欄：個人資訊 ================= -->
   <aside>
-    <img class="avatar" src="photo.jpg" alt="Hong-Xuan Chen">
+    <div class="avatar-wrap">
+      <img class="avatar" src="photo.jpg" alt="Hong-Xuan Chen">
+      <div class="orbit" aria-hidden="true"><span class="sat"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="12" width="8" height="8" rx="1.5"/><rect x="1" y="13.5" width="9" height="5" rx="1"/><rect x="22" y="13.5" width="9" height="5" rx="1"/><rect x="10" y="15.3" width="2" height="1.4"/><rect x="20" y="15.3" width="2" height="1.4"/><path d="M16 12 V8" stroke-width="1.4" stroke="currentColor"/><circle cx="16" cy="6.5" r="2"/></svg></span></div>
+    </div>
     <h1>Hong-Xuan Chen<br><span class="zh">陳虹瑄</span></h1>
     <div class="role">
       <span class="title">專任研究助理 Research Assistant</span>
@@ -260,6 +277,7 @@
       <a href="#experience">學經歷 Experience</a>
       <a href="#research">研究成果 Research</a>
       <a href="#publications">著作 Publications</a>
+      <a href="#awards">獲獎 Awards</a>
     </nav>
     <div class="social">
       <a href="mailto:your.email@ntu.edu.tw">✉ your.email@ntu.edu.tw</a><!-- 修改 -->
@@ -359,10 +377,10 @@
         </div>
         <div class="text">
           <div class="meta">2024 – 2026 · 碩士研究｜國立中央大學</div>
-          <h3>黃石陷落火山口 2016–2021 年地表變形：InSAR 與 GNSS 觀測</h3>
+          <h3>2016–2021 黃石陷落火山口地表變形：InSAR 與 GNSS 觀測</h3>
           <p>以 Sentinel-1 SBAS-InSAR 時間序列結合 GNSS，重建黃石 2016–2021 年的地表變形。陷落火山口持續以每年約 2–3 公分下沉；Norris 間歇泉盆地 2016–2019 年抬升、2019–2021 年轉為下沉；並首次在 Madison Junction 觀測到持續抬升與向西的水平位移。</p>
           <div class="chips"><span>SBAS-InSAR</span><span>GNSS</span><span>Yellowstone</span></div>
-          <div class="venues"><b>碩士論文</b> <a href="https://hdl.handle.net/11296/re9g4v" target="_blank" rel="noopener">國立中央大學（2026）</a><br><b>發表於</b> 2024 地質地物年會 · 2025 臺灣地球科學聯合學術研討會 · ISRS 2025（Oral）· 2025 台日地殼變形研討會 · 2026 測地學會研討會</div>
+          <div class="venues"><b>碩士論文</b> <a href="https://hdl.handle.net/11296/re9g4v" target="_blank" rel="noopener">國立中央大學（2026）</a><br><b>發表於</b> 2024 地質地物年會 · 2025 臺灣地球科學聯合學術研討會 · ISRS 2025（Oral）· 2025 台日地殼變形研討會 · 2026 測地學會研討會（最佳論文獎）</div>
         </div>
       </article>
 
@@ -379,7 +397,7 @@
         </div>
         <div class="text">
           <div class="meta">2026 · 國立臺灣大學</div>
-          <h3>以 ISCE2 與 ISCE3 測試多感測器 InSAR 處理：2026 年熊本地震</h3>
+          <h3>ALOS-4 與 NISAR InSAR 處理：2026 熊本地震</h3>
           <p>使用 ISCE2 與 ISCE3 測試多個 SAR 衛星資料的 InSAR 處理流程，並以 2026 年熊本地震的同震變形作為案例。圖為 NISAR（升、降軌）、ALOS-4 及 ALOS-2 與 ALOS-4 組合的校正後干涉圖，四組資料皆可見沿斷層分布的同震變形條紋。</p>
           <div class="chips"><span>Multi-sensor InSAR</span><span>NISAR</span><span>ALOS-2</span><span>ALOS-4</span><span>ISCE2 / ISCE3</span><span>Kumamoto</span></div>
           <div class="venues"><b>發表於</b> JAXA PI Meeting 2026</div>
@@ -388,13 +406,12 @@
 
       <article class="feature">
         <div class="media">
-          <div class="pic placeholder">【研究成果圖：臺灣中部】</div><!-- 有圖後換成 <a class="pic" href="taiwan-full.jpg" target="_blank"><img src="taiwan.jpg" alt="…"></a> -->
+          <div class="pic placeholder">待更新</div><!-- 有圖後換成 <a class="pic" href="taiwan-full.jpg" target="_blank"><img src="taiwan.jpg" alt="…"></a> -->
         </div>
         <div class="text">
           <div class="meta">2026 · 計畫成果｜國立臺灣大學</div>
-          <h3>臺灣中部活動斷層周邊之 InSAR 地表變形分析</h3>
-          <p>【兩三句說明：資料、方法、主要發現，例如觀測到某斷層兩側的速度差異。】</p>
-          <div class="chips"><span>Sentinel-1</span><span>SBAS</span><span>中部</span></div>
+          <h3>台灣地區速度場結果<span class="pending">待更新</span></h3>
+          <p>內容整理中，將於近期更新。</p>
         </div>
       </article>
     </section>
@@ -423,7 +440,7 @@
         <li>
           <span class="yr">2026</span>
           <div>
-            <div class="t">從 InSAR 與 GNSS 觀測探討 2016 至 2021 年間黃石陷落火山口的地表變形<span class="type">Poster</span></div>
+            <div class="t">從 InSAR 與 GNSS 觀測探討 2016 至 2021 年間黃石陷落火山口的地表變形<span class="type">Poster</span><span class="award-badge">🏆 最佳論文獎</span></div>
             <div class="au"><span class="me">陳虹瑄</span>、張午龍</div>
             <div class="venue">2026 測地學會研討會</div>
           </div>
@@ -478,6 +495,20 @@
         </li>
         <!-- 新增：複製一整個 <li>…</li>，放在最上面（新的在前） -->
       </ul>
+    </section>
+
+    <!-- ===== 獲獎 ===== -->
+    <section id="awards">
+      <h2>Awards <small>獲獎</small></h2>
+      <div class="timeline award-list">
+        <div class="tl-item">
+          <div class="tl-date">2026.01</div>
+          <h3>最佳論文獎</h3>
+          <div class="where">2026 中華民國測地學會學生壁報論文競賽</div>
+          <p>從 InSAR 與 GNSS 觀測探討 2016 至 2021 年間黃石陷落火山口的地表變形</p>
+        </div>
+        <!-- 新增獲獎：複製一整個 <div class="tl-item">…</div>，放在最上面 -->
+      </div>
     </section>
 
     <footer>© <span id="year"></span> Hong-Xuan Chen · Last updated 【2026-12】</footer>
