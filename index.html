@@ -277,6 +277,9 @@
     .sat-buddy:hover .eye-r-shine { opacity: 0; }
     .sat-bubble { position: absolute; right: 70%; bottom: 92%; white-space: nowrap; font-size: .8rem; font-weight: 500; color: #15292b; background: #fff; border: 1.5px solid #0f6e6e; border-radius: 12px 12px 2px 12px; padding: .15rem .6rem; opacity: 0; transform: translateY(6px) scale(.9); transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
     .sat-buddy:hover .sat-bubble { opacity: 1; transform: none; }
+    .sat-bubble { white-space: normal; width: max-content; max-width: 210px; line-height: 1.45; text-align: left; }
+    .sat-buddy.talk .sat-bubble { opacity: 1; transform: none; }
+    .sat-buddy.talk .panel-r { animation: buddy-wave .45s ease-in-out 3 alternate; }
     @media (max-width: 860px) { .sat-buddy { width: 82px; right: 14px; bottom: calc(18px + env(safe-area-inset-bottom)); } }
 
 
@@ -325,6 +328,8 @@
       main { padding: 2rem 1.25rem 4rem; }
       .sat-buddy { width: 64px; transition: opacity .4s ease; }
       .sat-buddy.away { opacity: 0; pointer-events: none; }
+      .sat-bubble { right: 92%; bottom: 18%; max-width: calc(100vw - 110px); font-size: .72rem; padding: .2rem .55rem; border-radius: 10px 10px 2px 10px; background: rgba(255,255,255,.96); }
+      .sat-buddy.talk { animation: none; transform: none; }
       .tagline { font-size: 1.3rem; }
     }
   </style>
@@ -426,7 +431,7 @@
     <section id="research">
       <h2>Research <small>研究成果</small></h2>
 
-      <article class="feature">
+      <article class="feature" data-say="這是本人最喜歡的研究，畢業後依然持續研究中！">
         <div class="media">
           <div class="seg" role="tablist" aria-label="軌道方向">
             <button type="button" class="on" data-track="asc">升軌 Ascending</button>
@@ -439,7 +444,7 @@
             <div class="bar"><span class="knob">⇆</span></div>
             <input type="range" min="0" max="100" value="50" aria-label="拖動比較兩個時期">
           </div>
-          <img class="cbar" src="yellowstone-colorbar-light.png" alt="LOS 速度色階：−20 到 20 mm/yr">
+          <img class="cbar" src="yellowstone-colorbar.png" alt="LOS 速度色階：−20 到 20 mm/yr">
           <p class="hint">← 拖動中間的分隔線比較兩個時期 →　<a href="yellowstone-full.jpg" target="_blank" rel="noopener">看完整大圖（四張）</a></p>
         </div>
         <div class="text">
@@ -451,7 +456,7 @@
         </div>
       </article>
 
-      <article class="feature">
+      <article class="feature" data-say="用最新的 ALOS-4 和 NISAR 看熊本地震，條紋超清楚！">
         <div class="media">
           <div class="grid4">
             <a href="kumamoto-nisar-asc-full.jpg" target="_blank" rel="noopener"><img src="kumamoto-nisar-asc.jpg" alt="NISAR 升軌干涉圖"><span class="tag">NISAR 升軌</span></a>
@@ -459,7 +464,7 @@
             <a href="kumamoto-alos4-asc-full.jpg" target="_blank" rel="noopener"><img src="kumamoto-alos4-asc.jpg" alt="ALOS-4 升軌干涉圖"><span class="tag">ALOS-4 升軌</span></a>
             <a href="kumamoto-alos2-alos4-dsc-full.jpg" target="_blank" rel="noopener"><img src="kumamoto-alos2-alos4-dsc.jpg" alt="ALOS-2 與 ALOS-4 降軌干涉圖"><span class="tag">ALOS-2 &amp; ALOS-4 降軌</span></a>
           </div>
-          <img class="cbar small" src="kumamoto-colorbar-light.png" alt="干涉相位色階：−π 到 π">
+          <img class="cbar small" src="kumamoto-colorbar.png" alt="干涉相位色階：−π 到 π">
           <p class="hint">點任一張圖可看完整大圖</p>
         </div>
         <div class="text">
@@ -471,7 +476,7 @@
         </div>
       </article>
 
-      <article class="feature">
+      <article class="feature" data-say="臺灣的速度場還在努力整理中，敬請期待～">
         <div class="media">
           <div class="pic placeholder">待更新</div><!-- 有圖後換成 <a class="pic" href="taiwan-full.jpg" target="_blank"><img src="taiwan.jpg" alt="…"></a> -->
         </div>
@@ -613,6 +618,29 @@
       buddy.classList.toggle("away", mq.matches && es[0].intersectionRatio > 0.35);
     }, { threshold: [0, 0.35, 0.6, 1] }).observe(aside);
   });
+  // 衛星寶寶：捲到不同區塊時說話
+  document.addEventListener("DOMContentLoaded", function () {
+    var buddy = document.querySelector(".sat-buddy"); if (!buddy || !("IntersectionObserver" in window)) return;
+    var bubble = buddy.querySelector(".sat-bubble"), hi = bubble.textContent, timer, last = null;
+    var lines = {
+      about: "嗨！我是衛星寶寶，帶你逛逛這個網頁～",
+      experience: "從地質系一路走到雷達衛星！"
+    };
+    function say(t) {
+      if (!t || t === last) return; last = t;
+      bubble.textContent = t; buddy.classList.add("talk");
+      clearTimeout(timer);
+      timer = setTimeout(function () { buddy.classList.remove("talk"); setTimeout(function () { bubble.textContent = hi; }, 300); }, window.matchMedia("(max-width: 860px)").matches ? 3000 : 4500);
+    }
+    buddy.addEventListener("click", function () { clearTimeout(timer); buddy.classList.remove("talk"); });
+    var targets = [];
+    document.querySelectorAll("main section").forEach(function (sec) { if (lines[sec.id]) { sec.dataset.say = lines[sec.id]; targets.push(sec); } });
+    document.querySelectorAll("[data-say].feature").forEach(function (f) { targets.push(f); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && !buddy.classList.contains("away")) say(e.target.dataset.say); });
+    }, { rootMargin: "-35% 0px -45% 0px" });
+    targets.forEach(function (t) { io.observe(t); });
+  });
   // 對比滑桿
   document.querySelectorAll(".compare").forEach(function (c) {
     var r = c.querySelector("input");
@@ -660,6 +688,6 @@
     <path d="M64 62 Q70 68 76 62" fill="none" stroke="#15292b" stroke-width="2.4" stroke-linecap="round"/>
   </svg>
 </div>
-<script src="globe.js?v=20261205c" defer></script>
+<script src="globe.js?v=20261205b" defer></script>
 </body>
 </html>
