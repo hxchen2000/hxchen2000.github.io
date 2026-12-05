@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Hong-Xuan Chen | 陳虹瑄</title>
   <meta name="description" content="Hong-Xuan Chen — Research Assistant, Department of Geography, National Taiwan University. InSAR, surface deformation, active faults and seismic hazard in Taiwan.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -270,7 +270,7 @@
     .sat-buddy:hover .eye-r-shine { opacity: 0; }
     .sat-bubble { position: absolute; right: 70%; bottom: 92%; white-space: nowrap; font-size: .8rem; font-weight: 500; color: #15292b; background: #fff; border: 1.5px solid #0f6e6e; border-radius: 12px 12px 2px 12px; padding: .15rem .6rem; opacity: 0; transform: translateY(6px) scale(.9); transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
     .sat-buddy:hover .sat-bubble { opacity: 1; transform: none; }
-    @media (max-width: 860px) { .sat-buddy { width: 70px; right: 12px; bottom: 12px; } }
+    @media (max-width: 860px) { .sat-buddy { width: 82px; right: 14px; bottom: calc(18px + env(safe-area-inset-bottom)); } }
 
     footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.5rem; }
 
@@ -322,7 +322,7 @@
       <a href="#awards">獲獎 Awards</a>
     </nav>
     <div class="social">
-      <a href="mailto:your.email@ntu.edu.tw">✉ your.email@ntu.edu.tw</a><!-- 修改 -->
+      <a href="mailto:sariel891207@gmail.com">✉ sariel891207@gmail.com</a>
       <a href="https://scholar.google.com/">Google Scholar</a><!-- 修改或刪除 -->
       <a href="https://github.com/hxchen2000">GitHub</a>
       <a href="cv.pdf">CV (PDF)</a><!-- 上傳 cv.pdf 後生效，沒有就刪除 -->
@@ -420,20 +420,20 @@
       <article class="feature">
         <div class="media">
           <div class="grid4">
-            <a href="kumamoto-full.jpg" target="_blank" rel="noopener"><img src="kumamoto-nisar-asc.jpg" alt="NISAR 升軌干涉圖"><span class="tag">NISAR 升軌</span></a>
-            <a href="kumamoto-full.jpg" target="_blank" rel="noopener"><img src="kumamoto-nisar-dsc.jpg" alt="NISAR 降軌干涉圖"><span class="tag">NISAR 降軌</span></a>
-            <a href="kumamoto-full.jpg" target="_blank" rel="noopener"><img src="kumamoto-alos4-asc.jpg" alt="ALOS-4 升軌干涉圖"><span class="tag">ALOS-4 升軌</span></a>
-            <a href="kumamoto-full.jpg" target="_blank" rel="noopener"><img src="kumamoto-alos2-alos4-dsc.jpg" alt="ALOS-2 與 ALOS-4 降軌干涉圖"><span class="tag">ALOS-2 &amp; ALOS-4 降軌</span></a>
+            <a href="kumamoto-nisar-asc-full.jpg" target="_blank" rel="noopener"><img src="kumamoto-nisar-asc.jpg" alt="NISAR 升軌干涉圖"><span class="tag">NISAR 升軌</span></a>
+            <a href="kumamoto-nisar-dsc-full.jpg" target="_blank" rel="noopener"><img src="kumamoto-nisar-dsc.jpg" alt="NISAR 降軌干涉圖"><span class="tag">NISAR 降軌</span></a>
+            <a href="kumamoto-alos4-asc-full.jpg" target="_blank" rel="noopener"><img src="kumamoto-alos4-asc.jpg" alt="ALOS-4 升軌干涉圖"><span class="tag">ALOS-4 升軌</span></a>
+            <a href="kumamoto-alos2-alos4-dsc-full.jpg" target="_blank" rel="noopener"><img src="kumamoto-alos2-alos4-dsc.jpg" alt="ALOS-2 與 ALOS-4 降軌干涉圖"><span class="tag">ALOS-2 &amp; ALOS-4 降軌</span></a>
           </div>
           <img class="cbar small" src="kumamoto-colorbar.png" alt="干涉相位色階：−π 到 π">
-          <p class="hint">點任一張圖看完整大圖</p>
+          <p class="hint">點任一張圖可看完整大圖</p>
         </div>
         <div class="text">
           <div class="meta">2026 · 國立臺灣大學</div>
           <h3>ALOS-4 與 NISAR InSAR 處理：2026 熊本地震</h3>
           <p>使用 ISCE2 與 ISCE3 測試多個 SAR 衛星資料的 InSAR 處理流程，並以 2026 年熊本地震的同震變形作為案例。圖為 NISAR（升、降軌）、ALOS-4 及 ALOS-2 與 ALOS-4 組合的校正後干涉圖，四組資料皆可見沿斷層分布的同震變形條紋。</p>
           <div class="chips"><span>NISAR</span><span>ALOS-2</span><span>ALOS-4</span><span>ISCE2 / ISCE3</span></div>
-          <div class="venues"><b>發表於</b> JAXA PI Meeting 2026</div>
+          <div class="venues"><b>發表於</b> FY2026 The Joint PI Meeting of JAXA Earth Observation Missions</div>
         </div>
       </article>
 
@@ -467,7 +467,7 @@
           <div>
             <div class="t">Testing Multi-Sensor InSAR Processing by Using ISCE2 and ISCE3: A Case Study of the 2026 Kumamoto Earthquake<span class="type">Poster</span></div>
             <div class="au"><span class="me">Hong-Xuan Chen</span>, Ray Y. Chuang</div>
-            <div class="venue">JAXA PI Meeting 2026</div>
+            <div class="venue">FY2026 The Joint PI Meeting of JAXA Earth Observation Missions</div>
           </div>
         </li>
         <li>
