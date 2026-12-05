@@ -431,7 +431,7 @@
     <section id="research">
       <h2>Research <small>研究成果</small></h2>
 
-      <article class="feature" data-say="這是本人最喜歡的研究，畢業後依然持續研究中！">
+      <article class="feature" data-say="本人最喜歡的研究，正努力撰寫文章中！|我還會再分享更多我在黃石的研究，敬請期待！|試試左右拖動地圖中間的分隔線，看 Norris 從抬升變成下沉！">
         <div class="media">
           <div class="seg" role="tablist" aria-label="軌道方向">
             <button type="button" class="on" data-track="asc">升軌 Ascending</button>
@@ -623,14 +623,21 @@
     var buddy = document.querySelector(".sat-buddy"); if (!buddy || !("IntersectionObserver" in window)) return;
     var bubble = buddy.querySelector(".sat-bubble"), hi = bubble.textContent, timer, last = null;
     var lines = {
-      about: "嗨！我是衛星寶寶，帶你逛逛這個網頁～",
+      about: "嗨！我是衛星寶寶，帶你逛逛這個網頁～|我喜歡做研究、解決問題！|遙測讓我能研究世界各地的地表變形！",
       experience: "從地質系一路走到雷達衛星！"
     };
     function say(t) {
       if (!t || t === last) return; last = t;
-      bubble.textContent = t; buddy.classList.add("talk");
+      var parts = t.split("|"), k = 0, dur = window.matchMedia("(max-width: 860px)").matches ? 3000 : 4500;
       clearTimeout(timer);
-      timer = setTimeout(function () { buddy.classList.remove("talk"); setTimeout(function () { bubble.textContent = hi; }, 300); }, window.matchMedia("(max-width: 860px)").matches ? 3000 : 4500);
+      (function next() {
+        bubble.textContent = parts[k]; buddy.classList.add("talk");
+        timer = setTimeout(function () {
+          buddy.classList.remove("talk"); k++;
+          if (k < parts.length) timer = setTimeout(next, 350);
+          else setTimeout(function () { bubble.textContent = hi; }, 300);
+        }, dur);
+      })();
     }
     buddy.addEventListener("click", function () { clearTimeout(timer); buddy.classList.remove("talk"); });
     var targets = [];
