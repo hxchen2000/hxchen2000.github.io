@@ -279,6 +279,16 @@
     .sat-buddy:hover .sat-bubble { opacity: 1; transform: none; }
     @media (max-width: 860px) { .sat-buddy { width: 82px; right: 14px; bottom: calc(18px + env(safe-area-inset-bottom)); } }
 
+
+    /* 研究成果卡片：深色模式下仍維持淺色 */
+    @media (prefers-color-scheme: dark) {
+      #research .feature {
+        --bg: #fbfaf7; --card: #ffffff; --text: #1f2328; --muted: #5e6670; --line: #e3e0d8; --accent: #0f6e6e; --accent-soft: #e2f0ee;
+        background: var(--card); color: var(--text); border-color: transparent;
+      }
+      #research .feature .seg button.on { color: #fff; }
+    }
+
     footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.5rem; }
 
     /* ===== 螢幕較矮（或瀏覽器放大）時，左側欄縮小間距 ===== */
@@ -429,7 +439,7 @@
             <div class="bar"><span class="knob">⇆</span></div>
             <input type="range" min="0" max="100" value="50" aria-label="拖動比較兩個時期">
           </div>
-          <img class="cbar" src="yellowstone-colorbar.png" alt="LOS 速度色階：−20 到 20 mm/yr">
+          <img class="cbar" src="yellowstone-colorbar-light.png" alt="LOS 速度色階：−20 到 20 mm/yr">
           <p class="hint">← 拖動中間的分隔線比較兩個時期 →　<a href="yellowstone-full.jpg" target="_blank" rel="noopener">看完整大圖（四張）</a></p>
         </div>
         <div class="text">
@@ -449,7 +459,7 @@
             <a href="kumamoto-alos4-asc-full.jpg" target="_blank" rel="noopener"><img src="kumamoto-alos4-asc.jpg" alt="ALOS-4 升軌干涉圖"><span class="tag">ALOS-4 升軌</span></a>
             <a href="kumamoto-alos2-alos4-dsc-full.jpg" target="_blank" rel="noopener"><img src="kumamoto-alos2-alos4-dsc.jpg" alt="ALOS-2 與 ALOS-4 降軌干涉圖"><span class="tag">ALOS-2 &amp; ALOS-4 降軌</span></a>
           </div>
-          <img class="cbar small" src="kumamoto-colorbar.png" alt="干涉相位色階：−π 到 π">
+          <img class="cbar small" src="kumamoto-colorbar-light.png" alt="干涉相位色階：−π 到 π">
           <p class="hint">點任一張圖可看完整大圖</p>
         </div>
         <div class="text">
@@ -650,6 +660,6 @@
     <path d="M64 62 Q70 68 76 62" fill="none" stroke="#15292b" stroke-width="2.4" stroke-linecap="round"/>
   </svg>
 </div>
-<script src="globe.js?v=20261205b" defer></script>
+<script src="globe.js?v=20261205c" defer></script>
 </body>
 </html>
