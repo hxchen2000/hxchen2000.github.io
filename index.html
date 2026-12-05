@@ -640,11 +640,16 @@
       })();
     }
     buddy.addEventListener("click", function () { clearTimeout(timer); buddy.classList.remove("talk"); });
+    var cur = null;
+    // 手機版：寶寶從頁首後方出現時，補說目前區塊的話
+    new MutationObserver(function () {
+      if (!buddy.classList.contains("away") && cur) say(cur.dataset.say);
+    }).observe(buddy, { attributes: true, attributeFilter: ["class"] });
     var targets = [];
     document.querySelectorAll("main section").forEach(function (sec) { if (lines[sec.id]) { sec.dataset.say = lines[sec.id]; targets.push(sec); } });
     document.querySelectorAll("[data-say].feature").forEach(function (f) { targets.push(f); });
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting && !buddy.classList.contains("away")) say(e.target.dataset.say); });
+      es.forEach(function (e) { if (e.isIntersecting) { cur = e.target; if (!buddy.classList.contains("away")) say(e.target.dataset.say); } });
     }, { rootMargin: "-35% 0px -45% 0px" });
     targets.forEach(function (t) { io.observe(t); });
   });
