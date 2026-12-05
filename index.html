@@ -253,6 +253,7 @@
     .en-bio summary::before { content: "▸"; display: inline-block; margin-right: .35rem; transition: transform .2s ease; }
     .en-bio[open] summary::before { transform: rotate(90deg); }
     .en-bio p { font-size: .9rem; color: var(--muted); margin-top: .6rem; }
+    #about > p:not(.tagline), .en-bio p { text-align: justify; text-justify: inter-character; }
 
 
     /* ===== 衛星寶寶 ===== */
@@ -263,6 +264,12 @@
     @keyframes buddy-blink { 0%, 93%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
     .sat-buddy .sat-light { animation: buddy-light 1.8s ease-in-out infinite; }
     @keyframes buddy-light { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+    .sat-buddy .wave { animation: buddy-wave-sig 2s ease-out infinite; opacity: 0; }
+    .sat-buddy .w2 { animation-delay: .35s; }
+    @keyframes buddy-wave-sig { 0% { opacity: 0; } 25% { opacity: 1; } 70%, 100% { opacity: 0; } }
+    .sat-buddy .star { transform-box: fill-box; transform-origin: center; animation: buddy-twinkle 2.6s ease-in-out infinite; }
+    .sat-buddy .s2 { animation-delay: 1.3s; }
+    @keyframes buddy-twinkle { 0%, 100% { transform: scale(.6); opacity: .4; } 50% { transform: scale(1.1); opacity: 1; } }
     .sat-buddy .panel-r { transform-box: fill-box; transform-origin: 0% 50%; transition: transform .3s ease; }
     .sat-buddy:hover .panel-r { animation: buddy-wave .45s ease-in-out infinite alternate; }
     @keyframes buddy-wave { from { transform: rotate(-12deg); } to { transform: rotate(18deg); } }
@@ -284,19 +291,31 @@
       aside nav a { padding: 0.15rem 0.7rem; }
     }
 
-    /* ===== 手機版：左側欄移到上方 ===== */
+    /* ===== 手機版：左側欄移到上方（靠左，整理排版） ===== */
     @media (max-width: 860px) {
       .layout { flex-direction: column; }
       aside {
-        position: static; width: 100%; height: auto;
-        border-right: 0; border-bottom: 1px solid var(--line);
-        padding: 2.5rem 1.5rem 1.5rem;
+        position: static; width: 100%; height: auto; overflow: visible;
+        border-right: 0; padding: 2rem 1.5rem 1.4rem;
+        align-items: flex-start; text-align: left;
       }
-      .avatar { width: 140px; height: 140px; font-size: 2.1rem; }
-      aside nav { flex-direction: row; flex-wrap: wrap; margin-top: 1.2rem; }
-      aside nav a { border-left: 0; padding: 0.2rem 0.6rem 0.2rem 0; }
-      .social { flex-direction: row; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
-      main { padding: 2.5rem 1.5rem 4rem; }
+      aside .avatar-wrap { margin: 12px 0 0 12px; }
+      .avatar { width: 124px; height: 124px; font-size: 1.8rem; }
+      .avatar-wrap .orbit { inset: -12px; }
+      .avatar-wrap .sat { width: 22px; height: 22px; margin-left: -11px; top: -12px; }
+      aside h1 { font-size: 1.6rem; line-height: 1.3; margin-top: 1.3rem; }
+      aside h1 .zh { display: inline-block; margin-top: .2rem; font-size: 1rem; }
+      aside .role { margin-top: .8rem; font-size: .88rem; line-height: 1.6; }
+      aside .role .org { margin-top: .35rem; padding-left: .7rem; }
+      aside nav { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; width: 100%; margin-top: 1.3rem; }
+      aside nav a { font-size: .88rem; text-align: center; padding: .55rem .4rem; border: 1px solid var(--line); border-left: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.04); }
+      aside nav a:hover, aside nav a.active { border-color: var(--accent); color: var(--accent); background: rgba(127,211,199,.1); }
+      .social { display: flex; flex-direction: row; flex-wrap: wrap; gap: .45rem; width: 100%; margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .8rem; }
+      .social a { border: 1px solid var(--line); border-radius: 999px; padding: .25rem .75rem; }
+      main { padding: 2rem 1.25rem 4rem; }
+      .sat-buddy { width: 64px; transition: opacity .4s ease; }
+      .sat-buddy.away { opacity: 0; pointer-events: none; }
+      .tagline { font-size: 1.3rem; }
     }
   </style>
 </head>
@@ -570,6 +589,15 @@
       top.src = "yellowstone-" + t + "-2016-2018.jpg"; top.alt = "黃石 2016–2018 年" + lab + " LOS 速度圖";
     });
   });
+  // 手機版：頁首還在畫面上時，先把衛星寶寶藏起來
+  document.addEventListener("DOMContentLoaded", function () {
+    var buddy = document.querySelector(".sat-buddy"), aside = document.querySelector("aside");
+    if (!buddy || !aside || !("IntersectionObserver" in window)) return;
+    var mq = window.matchMedia("(max-width: 860px)");
+    new IntersectionObserver(function (es) {
+      buddy.classList.toggle("away", mq.matches && es[0].intersectionRatio > 0.35);
+    }, { threshold: [0, 0.35, 0.6, 1] }).observe(aside);
+  });
   // 對比滑桿
   document.querySelectorAll(".compare").forEach(function (c) {
     var r = c.querySelector("input");
@@ -594,19 +622,27 @@
       <rect x="98" y="45" width="36" height="28" rx="4" fill="#2f5f7a" stroke="#1d3f52" stroke-width="2"/>
       <path d="M110 46v26M122 46v26M99 59h34" stroke="#7fb3cc" stroke-width="1.5"/>
     </g>
-    <!-- 天線 -->
-    <path d="M70 34 L70 18" stroke="#1d3f52" stroke-width="3" stroke-linecap="round"/>
-    <circle class="sat-light" cx="70" cy="14" r="5.5" fill="#f2b84b" stroke="#c98e1f" stroke-width="1.5"/>
+    <!-- 小星星 -->
+    <path class="star s1" d="M122 18 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#f2b84b"/>
+    <path class="star s2" d="M18 24 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z" fill="#7fd3c7"/>
+    <!-- 雷達碟形天線與電波 -->
+    <path d="M70 34 L70 24" stroke="#1d3f52" stroke-width="3" stroke-linecap="round"/>
+    <path d="M52 23 Q70 2 88 23 Z" fill="#dfe8e7" stroke="#1d3f52" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle class="sat-light" cx="70" cy="15" r="3.2" fill="#f2b84b"/>
+    <path class="wave w1" d="M92 10 q6 6 0 12" fill="none" stroke="#3fb3a5" stroke-width="2.4" stroke-linecap="round"/>
+    <path class="wave w2" d="M98 5 q11 11 0 22" fill="none" stroke="#3fb3a5" stroke-width="2.4" stroke-linecap="round"/>
     <!-- 身體 -->
     <circle cx="70" cy="59" r="27" fill="#eef8f6" stroke="#0f6e6e" stroke-width="3.5"/>
-    <path d="M47 70 Q70 84 93 70" fill="none" stroke="#bfe3dc" stroke-width="3" stroke-linecap="round"/>
+    <!-- 圍巾 -->
+    <path d="M46 72 Q70 86 94 72 L94 79 Q70 93 46 79 Z" fill="#e66b5b"/>
+    <path d="M84 81 l6 14 l-8 -2 z" fill="#d85a4b"/>
     <!-- 眼睛 -->
-    <ellipse class="eye eye-l" cx="60" cy="55" rx="4" ry="5.5" fill="#15292b"/>
-    <ellipse class="eye eye-r" cx="80" cy="55" rx="4" ry="5.5" fill="#15292b"/>
-    <circle cx="61.5" cy="53" r="1.4" fill="#fff"/><circle cx="81.5" cy="53" r="1.4" fill="#fff" class="eye-r-shine"/>
+    <ellipse class="eye eye-l" cx="60" cy="53" rx="4" ry="5.5" fill="#15292b"/>
+    <ellipse class="eye eye-r" cx="80" cy="53" rx="4" ry="5.5" fill="#15292b"/>
+    <circle cx="61.5" cy="51" r="1.4" fill="#fff"/><circle cx="81.5" cy="51" r="1.4" fill="#fff" class="eye-r-shine"/>
     <!-- 腮紅與嘴巴 -->
-    <circle cx="53" cy="64" r="4" fill="#f4a6a6" opacity=".75"/><circle cx="87" cy="64" r="4" fill="#f4a6a6" opacity=".75"/>
-    <path d="M64 64 Q70 70 76 64" fill="none" stroke="#15292b" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="53" cy="62" r="4" fill="#f4a6a6" opacity=".75"/><circle cx="87" cy="62" r="4" fill="#f4a6a6" opacity=".75"/>
+    <path d="M64 62 Q70 68 76 62" fill="none" stroke="#15292b" stroke-width="2.4" stroke-linecap="round"/>
   </svg>
 </div>
 <script src="globe.js?v=20261205b" defer></script>
